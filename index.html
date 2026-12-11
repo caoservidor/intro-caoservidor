@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>caoservidor</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M46.9 17.1 A21 21 0 1 0 46.9 46.9' fill='none' stroke='%23ff4458' stroke-width='11'/%3E%3C/svg%3E">
+<meta name="description" content="Servidor autogestionado. Sin rastreo, sin publicidad, con criptografía.">
+<style>
+  /* Sin fuentes, scripts ni recursos externos: esta página no hace ninguna petición a terceros. */
+  :root {
+    --bg: #f2f2ef;
+    --ink: #0d0d0d;
+    --dim: #595959;
+    --black: #0d0d0d;
+    --red: #ff4458;
+    --lilac: #d9d9d4;
+    --white: #ffffff;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; padding-bottom: 4rem; color: var(--ink); font: 1.05rem/1.65 var(--sans); }
+  a { color: var(--black); text-underline-offset: 4px; }
+  a:focus-visible { outline: 3px solid var(--black); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* barra */
+  nav { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.4rem 0; }
+  .logo { font: 700 1.15rem var(--mono); color: var(--ink); text-decoration: none; }
+  .logo b { background: var(--red); padding: 0 .3em; border-radius: 4px; }
+  nav ul { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+  nav ul a { color: var(--ink); text-decoration: none; }
+  nav ul a:hover { color: var(--black); text-decoration: underline; }
+
+  /* barra de blogs */
+  .ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--red); color: var(--ink); border-top: 3px solid var(--ink); overflow: hidden; font: 700 .95rem/1 var(--mono); }
+  .ticker .track { display: flex; width: max-content; animation: slide 70s linear infinite; }
+  .ticker:hover .track, .ticker:focus-within .track { animation-play-state: paused; }
+  .ticker .set { display: flex; align-items: center; flex-shrink: 0; padding: .75rem 0; }
+  .ticker .set > * { margin-right: 1.6rem; white-space: nowrap; }
+  .ticker i { font-style: normal; }
+  .ticker a { color: var(--ink); text-underline-offset: 4px; }
+  .ticker a:hover { background: var(--ink); color: var(--red); }
+  .ticker a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker .track { animation: none; width: auto; }
+    .ticker .set { flex-wrap: wrap; padding: .75rem 1.5rem; }
+    .ticker .set > * { white-space: normal; }
+    .ticker .dup { display: none; }
+  }
+
+  nav { flex-wrap: wrap; }
+  .mail { font: 700 .9rem var(--mono); color: var(--ink); text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: .4rem 1rem; overflow-wrap: anywhere; }
+  .mail:hover { background: var(--red); }
+
+  /* portada */
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding: 3.5rem 0 5rem; }
+  h1 { margin: 0 0 1.4rem; font-size: clamp(2.6rem, 6.4vw, 5rem); line-height: 1; letter-spacing: -.045em; font-weight: 800; }
+  h1 span { background: linear-gradient(transparent 62%, var(--red) 62% 92%, transparent 92%); }
+  .lead { font-size: 1.2rem; color: var(--dim); max-width: 34rem; margin: 0 0 2rem; }
+  .btns { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .btn { display: inline-block; padding: .85rem 1.4rem; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--black); color: var(--white); border: 2px solid var(--black); }
+  .btn:hover { background: var(--red); border-color: var(--red); color: var(--ink); }
+  .btn.alt { background: transparent; color: var(--ink); border-color: var(--ink); }
+  .btn.alt:hover { background: var(--red); }
+
+  /* rack */
+  .rack-wrap { padding: 1.5rem 1.5rem 1.5rem .5rem; }
+  .rack { display: block; width: 100%; max-width: 23rem; margin: 0 auto; background: var(--white); border: 3px solid var(--ink); border-radius: 6px; transform: rotate(-8deg); box-shadow: 10px 10px 0 var(--red); }
+  .rack .ink, .rack .reds, .rack .cable, .rack .led { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .rack .paper { fill: var(--white); }
+  .rack .thick { stroke-width: 4; }
+  .rack .thin { stroke-width: 1.8; }
+  .rack .hole { fill: var(--ink); stroke: none; }
+  .rack .reds { stroke: var(--red); stroke-width: 3; }
+  .rack .redf { fill: var(--red); }
+  .rack .cable { stroke: var(--red); stroke-width: 4.5; }
+  .rack .led { fill: var(--white); stroke-width: 1.8; }
+  .rack .led.on { fill: var(--red); stroke: var(--ink); }
+  .rack .hand { font-family: "Segoe Print", "Bradley Hand", "Marker Felt", "Comic Sans MS", "Chalkboard SE", cursive; fill: var(--ink); stroke: none; }
+  .rack .tape { fill: #fff; font-weight: 700; font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", "Courier New", monospace; letter-spacing: .04em; }
+  .rack .blink { animation: blink 1.3s steps(1) infinite; }
+  .rack .b1 { animation-delay: -.4s; animation-duration: 1.7s; }
+  .rack .b2 { animation-delay: -.9s; animation-duration: .9s; }
+  .rack .b3 { animation-delay: -.2s; animation-duration: 2.1s; }
+  @keyframes blink { 50% { opacity: .15; } }
+  @media (prefers-reduced-motion: reduce) { .rack .blink { animation: none; } html { scroll-behavior: auto; } }
+
+  /* secciones */
+  section { padding: 4rem 0; }
+  h2 { margin: 0 0 2rem; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+  .band { background: var(--ink); color: var(--white); }
+  .band .lead, .band p { color: #cfcfcf; }
+  .band h2 { color: var(--white); }
+
+  /* servicios como filas */
+  .rows { border-top: 2px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 11rem 1fr auto; gap: 1.5rem; align-items: center; padding: 1.4rem .5rem; border-bottom: 2px solid var(--ink); text-decoration: none; color: var(--ink); transition: background .15s, padding .15s; }
+  .row:hover, .row:focus-visible { background: var(--red); padding-left: 1.2rem; }
+  .row strong { font: 800 1.6rem/1 var(--sans); letter-spacing: -.03em; }
+  .row span { color: var(--dim); }
+  .row:hover span { color: var(--ink); }
+  .row em { font: 700 .95rem var(--mono); font-style: normal; border: 2px solid var(--ink); border-radius: 999px; padding: .25rem .9rem; }
+
+  /* principios */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2.5rem 3rem; }
+  .cols h3 { margin: 0 0 .5rem; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; color: var(--red); }
+  .cols p { margin: 0; }
+
+  /* contacto */
+  .contact { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: start; }
+  .key { background: var(--white); border: 2px solid var(--ink); border-radius: 14px; padding: 1.4rem; box-shadow: 8px 8px 0 var(--lilac); }
+  .key dl { margin: 0; }
+  .key dt { font: 700 .85rem var(--mono); color: var(--black); margin-top: 1rem; }
+  .key dt:first-child { margin-top: 0; }
+  .key dd { margin: .15rem 0 0; font-family: var(--mono); font-size: .92rem; overflow-wrap: anywhere; }
+  .todo { background: var(--red); padding: 0 .25em; }
+  .rules { margin: 0; padding-left: 1.2rem; }
+  .rules li { margin-bottom: .7rem; }
+
+  footer { padding: 2.5rem 0 3rem; border-top: 2px solid var(--ink); font-size: .95rem; color: var(--dim); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
+  footer p { margin: 0; }
+
+  @media (max-width: 800px) {
+    .hero, .contact { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero { padding-top: 2rem; }
+    .row { grid-template-columns: 1fr auto; gap: .4rem 1rem; }
+    .row span { grid-column: 1 / -1; grid-row: 2; }
+    nav ul { gap: 1rem; font-size: .95rem; }
+  }
+  @media (max-width: 520px) { nav ul li:nth-child(n+3) { display: none; } }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><b>caos</b>-servidor</a>
+    <a class="mail" href="mailto:caoservidor@riseup.net">caoservidor@riseup.net</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1><span>Proyecto en construcción</span></h1>
+      <p class="lead">Por un internet descentralizado y autónomo, prontamente ofreceremos alojamientos web y un espacio de divulgación que nos invite a debatir y comunicar desafiando el control y la vigilancia sobre nuestros datos y la vida entera.</p>
+    </div>
+
+    <div class="rack-wrap">
+      <svg class="rack" viewBox="0 0 340 400" role="img" aria-label="Dibujo a mano de un rack de red con patch panel, switch, servidor, respaldo y SAI">
+      <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs>
+      <g filter="url(#rough)">
+      <path class="ink thick paper" d="M17.8 10.2 Q171.7 9.9 322.0 10.2 Q320.7 200.0 322.3 390.7 Q168.4 389.2 17.0 390.7 Q18.8 198.2 19.2 11.1z"/>
+      <path class="ink" d="M36.5 12.4 Q34.5 197.9 36.1 386.6"/>
+      <path class="ink" d="M303.0 11.2 Q301.9 199.8 303.8 389.1"/>
+      <ellipse class="hole" cx="27.0" cy="34.2" rx="2.6" ry="2.5"/>
+      <ellipse class="hole" cx="27.2" cy="69.9" rx="2.6" ry="2.4"/>
+      <ellipse class="hole" cx="313.6" cy="34.6" rx="2.6" ry="2.8"/>
+      <ellipse class="hole" cx="313.2" cy="69.8" rx="2.6" ry="2.4"/>
+      <ellipse class="hole" cx="26.7" cy="103.5" rx="2.6" ry="2.7"/>
+      <ellipse class="hole" cx="26.9" cy="140.4" rx="2.6" ry="2.5"/>
+      <ellipse class="hole" cx="313.5" cy="104.4" rx="2.6" ry="2.2"/>
+      <ellipse class="hole" cx="312.7" cy="140.5" rx="2.6" ry="2.5"/>
+      <ellipse class="hole" cx="27.6" cy="173.9" rx="2.6" ry="2.3"/>
+      <ellipse class="hole" cx="27.2" cy="210.3" rx="2.6" ry="2.4"/>
+      <ellipse class="hole" cx="312.5" cy="173.8" rx="2.6" ry="2.8"/>
+      <ellipse class="hole" cx="313.3" cy="209.5" rx="2.6" ry="2.4"/>
+      <ellipse class="hole" cx="26.5" cy="243.5" rx="2.6" ry="2.7"/>
+      <ellipse class="hole" cx="26.6" cy="280.1" rx="2.6" ry="2.5"/>
+      <ellipse class="hole" cx="312.6" cy="244.3" rx="2.6" ry="2.3"/>
+      <ellipse class="hole" cx="313.2" cy="279.5" rx="2.6" ry="2.5"/>
+      <ellipse class="hole" cx="26.7" cy="313.7" rx="2.6" ry="2.8"/>
+      <ellipse class="hole" cx="27.4" cy="349.8" rx="2.6" ry="2.8"/>
+      <ellipse class="hole" cx="312.7" cy="313.9" rx="2.6" ry="2.8"/>
+      <ellipse class="hole" cx="313.2" cy="349.5" rx="2.6" ry="2.9"/>
+      <path class="ink paper" d="M41.1 21.2 Q170.1 21.3 295.5 21.0 Q294.4 52.3 295.4 82.2 Q168.5 81.8 43.1 82.0 Q42.3 53.5 41.2 21.2z"/>
+      <path class="ink thin " d="M53.3 45.0 Q59.0 42.8 68.6 45.1 Q66.8 51.8 68.9 56.2 Q59.7 54.4 50.9 57.1 Q51.0 50.8 51.4 44.8z"/>
+      <path class="ink thin " d="M75.3 43.3 Q81.7 44.9 90.0 43.3 Q91.2 51.4 91.3 55.5 Q84.7 54.8 73.8 55.4 Q74.8 48.2 74.2 43.7z"/>
+      <path class="ink thin " d="M98.2 42.8 Q105.4 45.6 115.2 44.4 Q114.8 50.3 113.1 54.9 Q104.1 57.6 98.5 57.1 Q96.1 50.5 98.0 44.6z"/>
+      <path class="ink thin " d="M120.4 45.6 Q127.3 44.2 137.6 45.0 Q137.9 50.8 137.7 57.0 Q128.4 56.7 122.0 56.9 Q120.7 51.2 121.9 44.2z"/>
+      <path class="ink thin " d="M144.4 43.6 Q152.3 44.4 159.0 44.3 Q162.0 51.5 160.5 55.7 Q152.9 56.3 143.9 56.8 Q142.3 51.0 142.9 44.2z"/>
+      <path class="ink thin " d="M166.9 43.1 Q175.8 44.0 183.3 45.0 Q182.0 48.0 182.5 56.4 Q173.8 54.7 168.0 56.4 Q166.8 51.6 166.6 44.4z"/>
+      <path class="ink thin " d="M189.0 43.8 Q199.2 45.7 206.9 43.7 Q206.3 49.3 205.1 56.0 Q199.3 57.4 190.5 57.1 Q189.1 48.7 189.9 43.5z"/>
+      <path class="ink thin " d="M212.1 43.7 Q221.5 44.0 228.6 44.8 Q230.9 49.8 228.0 54.9 Q222.5 54.2 213.5 56.2 Q212.2 51.2 211.8 43.1z"/>
+      <path class="ink thin " d="M235.9 42.5 Q245.3 42.9 251.1 42.9 Q252.5 49.8 252.3 56.4 Q245.2 57.8 236.4 55.3 Q235.9 48.7 234.8 43.9z"/>
+      <path class="ink thin " d="M259.7 43.0 Q266.1 43.4 275.5 44.0 Q275.5 51.0 274.7 56.7 Q268.6 54.3 260.0 56.5 Q257.5 49.8 259.3 45.0z"/>
+      <path class="ink thin " d="M51.6 62.2 Q61.5 63.2 69.1 61.9 Q68.6 66.8 68.5 74.8 Q60.6 74.9 51.3 75.0 Q53.9 69.9 52.1 62.7z"/>
+      <path class="ink thin " d="M74.4 63.3 Q84.4 61.4 90.0 61.9 Q91.2 69.1 91.0 72.9 Q84.2 72.3 75.7 73.2 Q74.3 69.2 74.1 61.2z"/>
+      <path class="ink thin " d="M98.1 62.7 Q107.4 62.8 115.1 62.0 Q115.8 66.3 113.3 74.1 Q105.2 74.9 98.3 74.1 Q99.4 68.2 97.5 61.7z"/>
+      <path class="ink thin " d="M122.1 63.3 Q127.8 63.4 138.1 62.1 Q137.3 66.8 137.1 74.0 Q129.4 72.1 122.1 74.0 Q120.6 69.2 121.2 62.0z"/>
+      <path class="ink thin " d="M144.6 60.6 Q152.2 61.7 161.1 63.0 Q159.1 67.9 159.1 73.8 Q153.3 75.6 143.9 73.6 Q142.8 68.5 145.0 61.1z"/>
+      <path class="ink thin " d="M167.9 60.5 Q173.8 60.9 183.4 61.6 Q182.4 68.5 182.1 74.6 Q173.5 74.0 166.4 73.3 Q167.1 67.7 166.7 61.8z"/>
+      <path class="ink thin " d="M190.1 60.9 Q196.8 62.5 206.3 62.1 Q207.4 68.4 206.9 73.4 Q199.0 75.2 191.0 73.6 Q189.3 69.7 189.3 63.2z"/>
+      <path class="ink thin " d="M214.2 60.8 Q220.0 62.9 228.4 61.0 Q230.3 67.7 229.7 73.1 Q220.6 74.7 211.8 73.3 Q213.7 69.6 214.1 61.1z"/>
+      <path class="ink thin " d="M236.0 62.8 Q244.0 62.7 251.3 61.0 Q250.4 66.1 252.1 74.0 Q244.3 72.6 235.2 73.3 Q237.4 70.0 237.0 61.0z"/>
+      <path class="ink thin " d="M257.6 63.4 Q266.8 63.1 274.6 61.9 Q275.1 67.7 275.2 72.8 Q267.8 75.4 258.2 73.9 Q260.0 67.6 258.3 61.2z"/>
+      <path class="ink paper" d="M42.0 90.4 Q170.6 93.2 296.5 92.9 Q296.5 121.6 296.2 152.0 Q170.9 153.2 41.4 153.0 Q43.0 123.1 42.8 91.8z"/>
+      <ellipse class="led on blink b0" cx="61.5" cy="118.5" rx="3.4" ry="3.5"/>
+      <path class="ink thin " d="M54.9 125.8 Q61.1 125.9 68.0 124.6 Q68.9 130.5 68.7 140.3 Q62.0 138.9 55.1 140.4 Q53.4 133.1 54.2 125.1z"/>
+      <ellipse class="led on blink b1" cx="90.9" cy="118.6" rx="3.4" ry="3.4"/>
+      <path class="ink thin " d="M84.6 125.8 Q93.4 123.1 99.3 125.6 Q98.0 132.1 97.9 139.3 Q91.0 138.4 83.4 141.0 Q84.2 132.5 85.1 125.2z"/>
+      <ellipse class="led" cx="121.6" cy="118.2" rx="3.4" ry="3.6"/>
+      <path class="ink thin " d="M112.6 125.3 Q122.5 123.2 130.0 124.2 Q128.9 131.2 129.0 140.3 Q119.7 141.8 113.8 140.1 Q114.4 132.0 113.5 125.4z"/>
+      <ellipse class="led on blink b3" cx="151.1" cy="117.7" rx="3.4" ry="3.5"/>
+      <path class="ink thin " d="M143.3 123.4 Q150.5 123.2 158.2 125.6 Q158.6 134.1 159.6 138.9 Q153.5 141.8 143.0 141.0 Q143.7 132.4 145.1 124.4z"/>
+      <ellipse class="led" cx="181.0" cy="118.5" rx="3.4" ry="3.5"/>
+      <path class="ink thin " d="M173.9 126.5 Q182.8 125.4 188.1 125.3 Q188.8 131.3 187.9 140.1 Q180.0 139.8 174.4 139.9 Q173.0 132.8 173.8 125.7z"/>
+      <ellipse class="led" cx="211.0" cy="118.6" rx="3.4" ry="3.7"/>
+      <path class="ink thin " d="M204.7 124.2 Q210.0 126.6 219.7 125.3 Q218.4 131.6 219.4 140.2 Q211.9 140.5 204.6 139.3 Q203.0 134.4 205.0 125.9z"/>
+      <ellipse class="led on blink b2" cx="240.4" cy="117.5" rx="3.4" ry="3.1"/>
+      <path class="ink thin " d="M233.8 125.4 Q239.9 125.2 248.0 124.0 Q249.7 132.7 249.3 139.7 Q241.4 138.8 233.6 140.6 Q235.4 130.8 233.1 125.7z"/>
+      <ellipse class="led" cx="271.1" cy="118.3" rx="3.4" ry="3.1"/>
+      <path class="ink thin " d="M263.8 124.2 Q272.7 124.5 279.4 126.2 Q278.3 132.7 279.6 141.0 Q271.2 139.5 263.0 140.9 Q262.3 130.8 264.2 125.0z"/>
+      <path class="ink paper" d="M42.6 161.4 Q170.1 160.3 295.3 162.4 Q294.3 191.2 296.5 222.5 Q168.1 220.6 41.7 222.5 Q41.5 190.5 42.5 162.2z"/>
+      <path class="ink thin " d="M53.3 173.4 Q80.7 171.8 106.7 171.5 Q105.3 191.6 107.0 212.9 Q78.0 211.4 51.7 211.7 Q51.6 191.6 51.3 172.2z"/>
+      <path class="ink thin" d="M63.0 200.1 Q80.5 200.3 95.0 200.8"/>
+      <ellipse class="led on blink b1" cx="97.5" cy="180.7" rx="2.6" ry="2.2"/>
+      <path class="ink thin " d="M114.1 172.1 Q141.3 173.9 168.4 172.7 Q166.3 192.2 168.7 211.0 Q139.3 212.9 115.0 211.0 Q114.5 190.6 114.6 172.4z"/>
+      <path class="ink thin" d="M123.2 199.1 Q142.2 200.1 158.8 199.7"/>
+      <ellipse class="led on" cx="158.8" cy="181.6" rx="2.6" ry="2.6"/>
+      <path class="ink thin " d="M176.0 172.1 Q203.9 172.8 231.0 171.8 Q231.3 192.7 230.8 212.7 Q204.3 213.6 177.1 212.3 Q176.1 192.8 176.7 171.8z"/>
+      <path class="ink thin" d="M185.7 198.9 Q204.1 202.2 219.6 198.9"/>
+      <ellipse class="led on blink b3" cx="220.6" cy="180.9" rx="2.6" ry="2.4"/>
+      <ellipse class="ink thin" cx="262.6" cy="191.5" rx="9" ry="8.3"/>
+      <path class="reds" stroke-width="3" d="M260.8 186.5 Q263.2 188.1 260.6 192.9"/>
+      <g transform="rotate(-3 170 192)"><rect x="104" y="184" width="150" height="26" fill="#0d0d0d" stroke="none"/>
+      </g>
+      <path class="ink paper" d="M42.3 233.3 Q167.1 230.4 295.2 231.3 Q294.9 262.9 296.2 291.3 Q167.7 291.1 41.2 292.6 Q41.2 262.2 42.8 232.0z"/>
+      <path class="ink thin" d="M51.2 260.2 Q56.3 270.8 57.2 285.5"/>
+      <path class="ink thin" d="M60.9 258.1 Q61.5 273.5 67.0 283.6"/>
+      <path class="ink thin" d="M70.1 259.1 Q71.5 273.7 75.5 283.2"/>
+      <path class="ink thin" d="M77.4 258.9 Q80.9 272.8 84.7 284.3"/>
+      <path class="ink thin" d="M86.9 257.9 Q89.7 270.4 94.2 284.1"/>
+      <path class="ink thin" d="M97.4 260.6 Q98.5 271.7 100.9 284.9"/>
+      <path class="ink thin" d="M104.4 260.0 Q110.0 272.9 109.7 283.3"/>
+      <path class="ink thin" d="M115.7 257.7 Q117.4 271.4 121.5 284.3"/>
+      <path class="ink thin" d="M125.1 258.4 Q127.8 271.1 130.3 282.7"/>
+      <path class="ink thin" d="M134.0 258.1 Q135.7 271.6 136.9 285.1"/>
+      <path class="ink thin" d="M141.4 258.4 Q142.6 270.6 146.9 284.7"/>
+      <path class="ink thin" d="M150.6 259.6 Q151.8 271.0 155.9 285.5"/>
+      <path class="ink thin" d="M161.1 259.5 Q160.4 271.0 165.7 283.2"/>
+      <path class="ink thin" d="M169.2 258.9 Q169.3 273.7 175.0 283.1"/>
+      <path class="ink thin" d="M178.4 258.3 Q180.0 271.7 182.4 283.5"/>
+      <path class="ink thin" d="M186.7 259.5 Q188.4 270.2 192.7 283.5"/>
+      <path class="ink thin" d="M197.4 259.2 Q199.5 270.8 202.0 282.7"/>
+      <path class="ink thin" d="M203.9 257.7 Q208.3 272.4 209.0 283.7"/>
+      <ellipse class="led on blink b2" cx="270.4" cy="266.1" rx="3.4" ry="3.0"/>
+      <ellipse class="led" cx="283.7" cy="265.6" rx="3.4" ry="3.0"/>
+      <path class="ink paper" d="M41.7 300.6 Q170.7 301.7 296.0 302.4 Q297.1 333.3 295.7 361.6 Q168.6 360.1 41.8 362.5 Q43.9 333.2 42.4 302.3z"/>
+      <path class="ink thin " d="M50.5 325.5 Q99.4 326.6 147.1 325.7 Q148.0 341.2 148.8 354.3 Q98.6 355.1 53.0 354.1 Q51.4 340.0 51.1 326.5z"/>
+      <path class="reds" d="M58 342 l8 -10 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l6 -8"/>
+      <path class="ink thin " d="M247.6 326.1 Q264.9 327.3 281.3 327.1 Q282.5 338.8 281.0 353.4 Q264.3 354.8 245.6 355.0 Q245.4 339.9 245.1 327.1z"/>
+      <path class="reds redf" d="M256.8 333.3 Q264.2 332.2 270.1 331.4 Q271.6 342.0 270.8 348.2 Q262.5 349.3 257.5 349.0 Q257.0 340.3 258.8 331.2z"/>
+      <path class="cable" d="M60 142 C40 175 26 200 28 262 S 34 330 30 372"/>
+      <path class="cable" d="M120 142 C140 156 250 150 290 192 S 320 300 312 362"/>
+      <path class="cable" d="M240 142 C238 156 234 164 228 174"/>
+      <text class="hand tape" transform="rotate(-3 170 192)" x="179" y="203" font-size="16" text-anchor="middle">caoservidor</text>
+      </g>
+      </svg>
+    </div>
+  </header>
+</div>
+
+
+<div class="ticker" aria-label="Blogs recomendados">
+  <div class="track">
+    <div class="set"><b>blogs para leer</b><i aria-hidden="true">✱</i><a href="https://riseup.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Riseup</a><i aria-hidden="true">✱</i><a href="https://keepitfree.ai/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Keep the Internet free</a><i aria-hidden="true">✱</i><a href="https://informativoanarquista.afinidad.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Informativo Anarquista</a><i aria-hidden="true">✱</i><a href="https://es-contrainfo.espiv.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contra info</a><i aria-hidden="true">✱</i><a href="https://www.notrace.how/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">No Trace Project</a><i aria-hidden="true">✱</i><a href="https://www.anarsec.guide/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">AnarSec</a><i aria-hidden="true">✱</i><a href="https://blackonions.st/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Black Onions</a><i aria-hidden="true">✱</i><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Tor</a><i aria-hidden="true">✱</i></div>
+    <div class="set dup" aria-hidden="true"><b>blogs para leer</b><i aria-hidden="true">✱</i><a href="https://riseup.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Riseup</a><i aria-hidden="true">✱</i><a href="https://keepitfree.ai/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Keep the Internet free</a><i aria-hidden="true">✱</i><a href="https://informativoanarquista.afinidad.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Informativo Anarquista</a><i aria-hidden="true">✱</i><a href="https://es-contrainfo.espiv.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Contra info</a><i aria-hidden="true">✱</i><a href="https://www.notrace.how/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">No Trace Project</a><i aria-hidden="true">✱</i><a href="https://www.anarsec.guide/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">AnarSec</a><i aria-hidden="true">✱</i><a href="https://blackonions.st/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Black Onions</a><i aria-hidden="true">✱</i><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Tor</a><i aria-hidden="true">✱</i></div>
+  </div>
+</div>
+
+</body>
+</html>
