@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>caoservidor</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cpath d='M46.9 17.1 A21 21 0 1 0 46.9 46.9' fill='none' stroke='%23ff4458' stroke-width='11'/%3E%3C/svg%3E">
-<meta name="description" content="Servidor autogestionado. Sin rastreo, sin publicidad, con criptografía.">
+<meta name="description" content="Servidor autonomo.">
 <style>
   /* Sin fuentes, scripts ni recursos externos: esta página no hace ninguna petición a terceros. */
   :root {
@@ -55,6 +55,7 @@
   nav { flex-wrap: wrap; }
   .mail { font: 700 .9rem var(--mono); color: var(--ink); text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: .4rem 1rem; overflow-wrap: anywhere; }
   .mail:hover { background: var(--red); }
+  .nav-links { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
 
   /* portada */
   .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding: 3.5rem 0 5rem; }
@@ -133,6 +134,30 @@
     nav ul { gap: 1rem; font-size: .95rem; }
   }
   @media (max-width: 520px) { nav ul li:nth-child(n+3) { display: none; } }
+
+  /* servicio de alojamiento */
+  .plan { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
+  .price-card { background: var(--white); border: 3px solid var(--ink); border-radius: 6px; padding: 2rem; box-shadow: 10px 10px 0 var(--red); }
+  .price-card .tag { display: inline-block; font: 700 .85rem var(--mono); border: 2px solid var(--ink); border-radius: 999px; padding: .2rem .8rem; margin-bottom: 1.2rem; }
+  .price-card .suggest { font: 700 .9rem var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--dim); margin: 0 0 .4rem; }
+  .price-card .amount { margin: 0; font-size: clamp(3rem, 8vw, 4.6rem); line-height: 1; letter-spacing: -.05em; font-weight: 800; }
+  .price-card .amount small { font: 700 1rem var(--mono); letter-spacing: 0; color: var(--dim); margin-left: .4rem; }
+  .price-card p { color: var(--dim); margin: 1rem 0 1.6rem; }
+  .price-card .year { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin: 1.2rem 0 0; padding-top: 1.2rem; border-top: 2px solid var(--ink); color: var(--ink); }
+  .price-card .year b { font-size: 1.9rem; line-height: 1; letter-spacing: -.04em; font-weight: 800; }
+  .price-card .year b small { font: 700 .85rem var(--mono); letter-spacing: 0; color: var(--dim); margin-left: .3rem; }
+  .price-card .year span { font: 700 .85rem var(--mono); background: var(--red); border-radius: 4px; padding: 0 .35em; }
+  .price-card .btn { display: block; text-align: center; }
+  .feats { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .feats li { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; align-items: baseline; padding: 1.1rem .5rem; border-bottom: 2px solid var(--ink); }
+  .feats strong { font: 800 1.4rem/1.1 var(--sans); letter-spacing: -.03em; }
+  .feats span { color: var(--dim); }
+  .feats li.extra strong { color: var(--ink); }
+  .feats li.extra em { font: 700 .85rem var(--mono); font-style: normal; background: var(--red); border-radius: 4px; padding: 0 .35em; margin-left: .3rem; color: var(--ink); }
+  @media (max-width: 800px) {
+    .plan { grid-template-columns: 1fr; gap: 2.5rem; }
+    .feats li { grid-template-columns: 1fr; gap: .2rem; }
+  }
 </style>
 </head>
 <body>
@@ -141,13 +166,16 @@
 <div class="wrap">
   <nav>
     <a class="logo" href="#"><b>caos</b>-servidor</a>
-    <a class="mail" href="mailto:caoservidor@riseup.net">caoservidor@riseup.net</a>
+    <div class="nav-links">
+      <a class="mail" href="https://blog.caoservidor.lat">blog</a>
+      <a class="mail" href="mailto:caoservidor@riseup.net">caoservidor@riseup.net</a>
+    </div>
   </nav>
 
   <header class="hero">
     <div>
       <h1><span>Proyecto en construcción</span></h1>
-      <p class="lead">Buscamos impulsar un internet descentralizado y autonomo para tener el control sobre nuestros datos y combatir la vigilancia de las grandes industrias tecnológicas. Por el momento solo ofrecemos alojamiento web por un costo minimo para ayudar a la mantención del servidor. Quienes se quieran sumar como colaboradores, escribirnos al correo.</p>
+      <p class="lead">Buscamos impulsar un internet descentralizado y autonomo para tener el control sobre nuestros datos y combatir la vigilancia de las grandes industrias tecnológicas. Por el momento solo ofrecemos alojamiento web por un costo minimo para ayudar a la mantención del servidor. Quienes se quieran sumar como colaboradorxs, escribirnos al correo.</p>
     </div>
 
     <div class="rack-wrap">
@@ -258,7 +286,7 @@
       <path class="cable" d="M60 142 C40 175 26 200 28 262 S 34 330 30 372"/>
       <path class="cable" d="M120 142 C140 156 250 150 290 192 S 320 300 312 362"/>
       <path class="cable" d="M240 142 C238 156 234 164 228 174"/>
-      <text class="hand tape" transform="rotate(-3 170 192)" x="179" y="203" font-size="16" text-anchor="middle">caoservidor</text>
+      <text class="hand tape" transform="rotate(-3 170 192)" x="179" y="203" font-size="15" text-anchor="middle">internet libre</text>
       </g>
       </svg>
     </div>
@@ -266,10 +294,38 @@
 </div>
 
 
+
+<section id="alojamiento">
+  <div class="wrap">
+    <h2><span style="background: linear-gradient(transparent 62%, var(--red) 62% 92%, transparent 92%);">Alojamiento web</span></h2>
+    <div class="plan">
+      <div class="price-card">
+        <span class="tag">único plan</span>
+        <p class="suggest">aporte sugerido</p>
+        <p class="amount">$3.000<small>CLP / mes</small></p>
+        <p>Tres sitios WordPress en un servidor autogestionado sin fines de lucro. El aporte ayuda a mantener el servidor.</p>
+        <a class="btn" href="mailto:caoservidor@riseup.net?subject=Alojamiento%20web">Solicitar por correo</a>
+      </div>
+
+      <ul class="feats">
+        <li><strong>3 sitios</strong><span>Puedes alojar hasta tres sitios distintos.</span></li>
+        <li><strong>10 GB</strong><span>De almacenamiento.</span></li>
+        <li><strong>SSL</strong><span>Certificado automático para tus sitios.</span></li>
+        <li><strong>Backups</strong><span>Respaldos diarios y una copia externa semanal.</span></li>
+        <li><strong>Soporte</strong><span>Respuesta en menos de 24 horas.</span></li>
+        <li><strong>WordPress</strong><span>Te entregamos el sitio instalado, actualizado y con SSL activo.</span></li>
+        <li><strong>Antipolicía</strong><span>Sin vigilancia, ni publicidad, ni comercialización de datos.</span></li>
+        <li class="extra"><strong>Dominio</strong><span>Opcional: tu propio dominio por <em>+ $10.000 al año</em>. Si no quieres uno, puedes usar un subdominio gratis de caoservidor.lat (por ejemplo, tusitio.caoservidor.lat).</span></li>
+        <li><strong>Correo</strong><span>No incluido por el momento.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <div class="ticker" aria-label="Blogs recomendados">
   <div class="track">
     <div class="set"><b>webs amigxs</b><i aria-hidden="true">✱</i><a href="https://riseup.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Riseup</a><i aria-hidden="true">✱</i><a href="https://keepitfree.ai/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Keep the Internet free</a><i aria-hidden="true">✱</i><a href="https://informativoanarquista.afinidad.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Informativo Anarquista</a><i aria-hidden="true">✱</i><a href="https://es-contrainfo.espiv.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Contra info</a><i aria-hidden="true">✱</i><a href="https://www.notrace.how/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">No Trace Project</a><i aria-hidden="true">✱</i><a href="https://www.anarsec.guide/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">AnarSec</a><i aria-hidden="true">✱</i><a href="https://blackonions.st/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Black Onions</a><i aria-hidden="true">✱</i><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Tor</a><i aria-hidden="true">✱</i></div>
-    <div class="set dup" aria-hidden="true"><b>blogs para leer</b><i aria-hidden="true">✱</i><a href="https://riseup.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Riseup</a><i aria-hidden="true">✱</i><a href="https://keepitfree.ai/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Keep the Internet free</a><i aria-hidden="true">✱</i><a href="https://informativoanarquista.afinidad.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Informativo Anarquista</a><i aria-hidden="true">✱</i><a href="https://es-contrainfo.espiv.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Contra info</a><i aria-hidden="true">✱</i><a href="https://www.notrace.how/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">No Trace Project</a><i aria-hidden="true">✱</i><a href="https://www.anarsec.guide/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">AnarSec</a><i aria-hidden="true">✱</i><a href="https://blackonions.st/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Black Onions</a><i aria-hidden="true">✱</i><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Tor</a><i aria-hidden="true">✱</i></div>
+    <div class="set dup" aria-hidden="true"><b>blogs amigxs</b><i aria-hidden="true">✱</i><a href="https://riseup.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Riseup</a><i aria-hidden="true">✱</i><a href="https://keepitfree.ai/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Keep the Internet free</a><i aria-hidden="true">✱</i><a href="https://informativoanarquista.afinidad.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Informativo Anarquista</a><i aria-hidden="true">✱</i><a href="https://es-contrainfo.espiv.net/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Contra info</a><i aria-hidden="true">✱</i><a href="https://www.notrace.how/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">No Trace Project</a><i aria-hidden="true">✱</i><a href="https://www.anarsec.guide/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">AnarSec</a><i aria-hidden="true">✱</i><a href="https://blackonions.st/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Black Onions</a><i aria-hidden="true">✱</i><a href="https://www.torproject.org/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" tabindex="-1">Tor</a><i aria-hidden="true">✱</i></div>
   </div>
 </div>
 
